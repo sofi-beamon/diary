@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Дневник состояния</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root {
+  --lavender: #8B5CF6;
+  --lavender-soft: #EDE9FE;
+  --rose: #BE185D;
+  --rose-soft: #FCE7F3;
+  --green: #059669;
+  --amber: #B45309;
+
+  --bg: var(--tg-theme-bg-color, #FAF7FF);
+  --surface: var(--tg-theme-secondary-bg-color, #FFFFFF);
+  --text: var(--tg-theme-text-color, #1E1B2E);
+  --muted: var(--tg-theme-hint-color, #6B6880);
+  --border: #E7E1F5;
+  --accent: var(--tg-theme-button-color, var(--lavender));
+  --on-accent: var(--tg-theme-button-text-color, #FFFFFF);
+
+  --radius: 12px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(30,27,46,.05), 0 2px 8px rgba(30,27,46,.04);
+  --speed: 200ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--tg-theme-bg-color, #17151F);
+    --surface: var(--tg-theme-secondary-bg-color, #211E2C);
+    --text: var(--tg-theme-text-color, #F2EFFA);
+    --muted: var(--tg-theme-hint-color, #9C97B0);
+    --border: #322D42;
+    --lavender-soft: #2E2545;
+    --rose-soft: #3A1F30;
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  margin: 0;
+  padding: 12px 14px 40px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+h1 {
+  font-size: 20px;
+  margin: 4px 0 2px;
+  font-weight: 650;
+}
+
+.date {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+
+section.cycle { border-color: var(--rose-soft); }
+
+.sec-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+.sec-title svg { width: 18px; height: 18px; flex: none; stroke: var(--accent); }
+section.cycle .sec-title svg { stroke: var(--rose); }
+
+.field { margin-bottom: 14px; }
+.field:last-child { margin-bottom: 0; }
+
+label.lbl {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+
+/* Шкалы 1–5 */
+.scale { display: flex; gap: 8px; }
+.scale button {
+  flex: 1;
+  min-height: 46px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background var(--speed), border-color var(--speed), transform var(--speed);
+}
+.scale button:hover { border-color: var(--accent); }
+.scale button:active { transform: scale(.96); }
+.scale button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+section.cycle .scale button[aria-pressed="true"] { background: var(--rose); border-color: var(--rose); }
+
+.scale-hint {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+/* Чипы */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  border-radius: 22px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background var(--speed), border-color var(--speed), transform var(--speed);
+}
+.chips button:active { transform: scale(.96); }
+.chips button[aria-pressed="true"] {
+  background: var(--lavender-soft);
+  border-color: var(--accent);
+  color: var(--text);
+  font-weight: 550;
+}
+section.cycle .chips button[aria-pressed="true"] {
+  background: var(--rose-soft);
+  border-color: var(--rose);
+}
+
+/* Числовой степпер */
+.stepper { display: flex; align-items: center; gap: 12px; }
+.stepper button {
+  width: 46px; height: 46px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color var(--speed), transform var(--speed);
+}
+.stepper button:active { transform: scale(.94); }
+.stepper .val { font-size: 18px; font-weight: 600; min-width: 68px; text-align: center; }
+
+input[type="text"], textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+  transition: border-color var(--speed);
+}
+textarea { resize: vertical; min-height: 74px; }
+input:focus, textarea:focus, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+
+/* Переключатель первого дня цикла */
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  cursor: pointer;
+}
+.toggle span { font-size: 15px; }
+.switch {
+  flex: none;
+  width: 52px; height: 30px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  position: relative;
+  cursor: pointer;
+  transition: background var(--speed), border-color var(--speed);
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform var(--speed), background var(--speed);
+}
+.switch[aria-pressed="true"] { background: var(--rose); border-color: var(--rose); }
+.switch[aria-pressed="true"]::after { transform: translateX(22px); background: #fff; }
+
+.save {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: opacity var(--speed), transform var(--speed);
+}
+.save:active { transform: scale(.99); }
+.save[hidden] { display: none; }
+
+.draft-note {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 10px;
+  min-height: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<h1>Как ты сегодня</h1>
+<div class="date" id="today"></div>
+
+<!-- Энергия и сон -->
+<section>
+  <div class="sec-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.09 12.97a1 1 0 0 0 .77 1.63h6.14l-1 7.4 8.91-10.97a1 1 0 0 0-.77-1.63h-6.14z"/></svg>
+    Энергия и сон
+  </div>
+
+  <div class="field">
+    <label class="lbl">Уровень энергии</label>
+    <div class="scale" data-scale="energy" data-min="1"></div>
+    <div class="scale-hint"><span>на нуле</span><span>полна сил</span></div>
+  </div>
+
+  <div class="field">
+    <label class="lbl">Сколько спала</label>
+    <div class="stepper" data-stepper="sleep_hours" data-step="0.5" data-min="0" data-max="14" data-default="7" data-unit=" ч"></div>
+  </div>
+
+  <div class="field">
+    <label class="lbl">Качество сна</label>
+    <div class="scale" data-scale="sleep_quality" data-min="1"></div>
+    <div class="scale-hint"><span>рвано</span><span>крепко</span></div>
+  </div>
+
+  <div class="field">
+    <label class="lbl">Как проснулась</label>
+    <div class="chips" data-single="wake_feeling" data-options="разбитая,нормально,отдохнувшая"></div>
+  </div>
+</section>
+
+<!-- Психологическое состояние -->
+<section>
+  <div class="sec-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0-9-9c0 1.6.4 3 1.2 4.3L3 21l4.7-1.2A8.9 8.9 0 0 0 12 21z"/><path d="M9 10h.01M15 10h.01M9 14.5s1 1 3 1 3-1 3-1"/></svg>
+    Состояние и эмоции
+  </div>
+
+  <div class="field">
+    <label class="lbl">Настроение</label>
+    <div class="scale" data-scale="mood" data-min="1"></div>
+    <div class="scale-hint"><span>тяжело</span><span>светло</span></div>
+  </div>
+
+  <div class="field">
+    <label class="lbl">Тревога</label>
+    <div class="scale" data-scale="anxiety" data-min="0"></div>
+    <div class="scale-hint"><span>нет</span><span>сильная</span></div>
+  </div>
+
+  <div class="field">
+    <label class="lbl">Раздражительность</label>
+    <div class="scale" data-scale="irritability" data-min="0"></div>
+    <div class="scale-hint"><span>нет</span><span>на пределе</span></div>
+  </div>
+
+  <div class="field">
+    <label class="lbl">Что было в фоне</label>
+    <div class="chips" data-multi="emotions" data-options="спокойствие,радость,грусть,злость,страх,вина,стыд,апатия,вдохновение,одиночество,благодарность"></div>
+  </div>
+
+  <div class="field">
+    <label class="lbl">Что забирало силы</label>
+    <input type="text" data-text="stress_source" placeholder="одной строкой, если было">
+  </div>
+</section>
+
+<!-- ЖКТ -->
+<section>
+  <div class="sec-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v4a4 4 0 0 0 8 0V4"/><path d="M16 9a4 4 0 0 1 0 8h-3a3 3 0 0 0 0 6h1"/><path d="M8 13a3 3 0 0 0 0 6"/></svg>
+    ЖКТ
+  </div>
+
+  <div class="field">
+    <label class="lbl">Вздутие</label>
+    <div class="scale" data-scale="bloating" data-min="0"></div>
+    <div class="scale-hint"><span>нет</span><span>сильное</span></div>
+  </div>
+
+  <div class="field">
+    <label class="lbl">Тяжесть после еды</label>
+    <div class="scale" data-scale="heaviness" data-min="0"></div>
+    <div class="scale-hint"><span>нет</span><span>сильная</span></div>
+  </div>
+
+  <div class="field">
+    <label class="lbl">Стул</label>
+    <div class="chips" data-single="stool" data-options="норма,запор,послабление,не было"></div>
+  </div>
+
+  <div class="field">
+    <label class="lbl">Заметка по животу</label>
+    <input type="text" data-text="gut_note" placeholder="когда началось, после чего">
+  </div>
+</section>
+
+<!-- Питание -->
+<section>
+  <div class="sec-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a3 3 0 0 0 3 3v8M7 3v7M10 3v7"/><path d="M18 3c-1.7 1.5-2.5 3.6-2.5 6s.8 3 2.5 3v9"/></svg>
+    Питание
+  </div>
+
+  <div class="field">
+    <label class="lbl">Приёмов пищи</label>
+    <div class="stepper" data-stepper="meals_count" data-step="1" data-min="0" data-max="10" data-default="3" data-unit=""></div>
+  </div>
+
+  <div class="field">
+    <label class="lbl">Стаканов воды</label>
+    <div class="stepper" data-stepper="water_glasses" data-step="1" data-min="0" data-max="20" data-default="6" data-unit=""></div>
+  </div>
+
+  <div class="field">
+    <label class="lbl">Аппетит</label>
+    <div class="chips" data-single="appetite" data-options="нет,обычный,повышенный,тянет на сладкое"></div>
+  </div>
+
+  <div class="field">
+    <label class="lbl">Что сегодня было в тарелке из подозрительного</label>
+    <div class="chips" data-multi="food_triggers" data-options="кофе,молочное,глютен,бобовые,капуста,сырые овощи,сладкое,жирное,алкоголь,газировка,острое,фастфуд,поздний ужин"></div>
+  </div>
+
+  <div class="field toggle" data-toggle="meals_regular">
+    <span>Ела по режиму, без больших пропусков</span>
+    <button class="switch" type="button" aria-pressed="false" aria-label="Ела по режиму"></button>
+  </div>
+</section>
+
+<!-- Цикл -->
+<section class="cycle">
+  <div class="sec-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3.4-7"/><path d="M21 3v6h-6"/></svg>
+    Цикл
+  </div>
+
+  <div class="field toggle" data-toggle="period_start">
+    <span>Сегодня первый день месячных</span>
+    <button class="switch" type="button" aria-pressed="false" aria-label="Первый день месячных"></button>
+  </div>
+
+  <div class="field">
+    <label class="lbl">Выделения</label>
+    <div class="chips" data-single="flow" data-options="нет,мажет,слабо,умеренно,обильно"></div>
+  </div>
+
+  <div class="field">
+    <label class="lbl">Что беспокоит по циклу</label>
+    <div class="chips" data-multi="cycle_symptoms" data-options="тянет низ живота,болит грудь,отёки,головная боль,поясница,тошнота,плаксивость"></div>
+  </div>
+</section>
+
+<!-- Тело -->
+<section>
+  <div class="sec-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2.2"/><path d="M12 7v7M12 14l-3 7M12 14l3 7M5.5 10h13"/></svg>
+    Тело
+  </div>
+
+  <div class="field">
+    <label class="lbl">Что откликается</label>
+    <div class="chips" data-multi="body_symptoms" data-options="подёргивания лица,подёргивания губ,напряжение шеи,ломота в икрах,зажим плеч,головная боль,ком в горле,тяжесть в груди,спазм челюсти"></div>
+  </div>
+
+  <div class="field">
+    <label class="lbl">Боль</label>
+    <div class="scale" data-scale="pain_level" data-min="0"></div>
+    <div class="scale-hint"><span>нет</span><span>сильная</span></div>
+  </div>
+</section>
+
+<!-- Практики -->
+<section>
+  <div class="sec-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+    Движение и практики
+  </div>
+
+  <div class="field">
+    <label class="lbl">Активность</label>
+    <div class="chips" data-single="activity" data-options="ничего,прогулка,танец,растяжка,силовая,йога,плавание"></div>
+  </div>
+
+  <div class="field">
+    <label class="lbl">Практики, которые делала</label>
+    <div class="chips" data-multi="practices_done" data-from-bank="1"></div>
+  </div>
+</section>
+
+<!-- Заметка -->
+<section>
+  <div class="sec-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M14 4v6h6M8 14h8M8 17h5"/></svg>
+    Свободная заметка
+  </div>
+  <textarea data-text="note" placeholder="Что важного было в этом дне"></textarea>
+</section>
+
+<button class="save" id="save">Сохранить день</button>
+<div class="draft-note" id="draftNote"></div>
+
+<script>
+// Практики из твоего банка подставляет build_webapp.py
+const BANK_PRACTICES = /*PRACTICES*/["Архив запретных жестов", "Аутентичное движение + свидетельствование", "Внутренний камертон", "Восьмёрки тазом", "Высоко — средне — низко", "Движение-метафора", "Дыхание волна (стопы-макушка)", "Животные", "Контейнер для энергии", "Лицо-маска", "Объятия бабочки", "Одна часть — всё тело", "Рисуем в пространстве", "Рычание с вибрацией", "Слово становится жестом", "Танец капли", "Тающее мороженое", "Трясучка (Shaking)", "Тяжесть как опора", "Тяжёлый танец"]/*END*/;
+
+const tg = window.Telegram ? window.Telegram.WebApp : null;
+const state = {};
+const DRAFT_KEY = "diary-draft";
+
+function today() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+
+function haptic(kind) {
+  if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+}
+
+// ─── Построение контролов ───────────────────────────────────────────────────
+
+document.querySelectorAll("[data-scale]").forEach(box => {
+  const key = box.dataset.scale;
+  const min = Number(box.dataset.min);
+  for (let v = min; v <= 5; v++) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = v;
+    b.setAttribute("aria-pressed", "false");
+    b.onclick = () => {
+      const active = state[key] === v;
+      state[key] = active ? null : v;      // повторный тап снимает выбор
+      box.querySelectorAll("button").forEach(x =>
+        x.setAttribute("aria-pressed", String(!active && Number(x.textContent) === v)));
+      haptic(); saveDraft();
+    };
+    box.appendChild(b);
+  }
+});
+
+document.querySelectorAll("[data-single]").forEach(box => {
+  const key = box.dataset.single;
+  box.dataset.options.split(",").forEach(opt => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = opt;
+    b.setAttribute("aria-pressed", "false");
+    b.onclick = () => {
+      const active = state[key] === opt;
+      state[key] = active ? null : opt;
+      box.querySelectorAll("button").forEach(x =>
+        x.setAttribute("aria-pressed", String(!active && x.textContent === opt)));
+      haptic(); saveDraft();
+    };
+    box.appendChild(b);
+  });
+});
+
+document.querySelectorAll("[data-multi]").forEach(box => {
+  const key = box.dataset.multi;
+  state[key] = [];
+  const options = box.dataset.fromBank
+    ? BANK_PRACTICES
+    : box.dataset.options.split(",");
+
+  if (!options.length) {
+    const hint = document.createElement("div");
+    hint.className = "scale-hint";
+    hint.textContent = "Банк практик пока не подставлен — запусти build_webapp.py";
+    box.appendChild(hint);
+    return;
+  }
+
+  options.forEach(opt => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = opt;
+    b.setAttribute("aria-pressed", "false");
+    b.onclick = () => {
+      const list = state[key];
+      const i = list.indexOf(opt);
+      if (i === -1) list.push(opt); else list.splice(i, 1);
+      b.setAttribute("aria-pressed", String(i === -1));
+      haptic(); saveDraft();
+    };
+    box.appendChild(b);
+  });
+});
+
+document.querySelectorAll("[data-stepper]").forEach(box => {
+  const key = box.dataset.stepper;
+  const step = Number(box.dataset.step);
+  const min = Number(box.dataset.min), max = Number(box.dataset.max);
+  const unit = box.dataset.unit || "";
+  state[key] = Number(box.dataset.default);
+
+  const minus = document.createElement("button");
+  minus.type = "button"; minus.textContent = "−"; minus.setAttribute("aria-label", "меньше");
+  const val = document.createElement("div");
+  val.className = "val";
+  const plus = document.createElement("button");
+  plus.type = "button"; plus.textContent = "+"; plus.setAttribute("aria-label", "больше");
+
+  const render = () => { val.textContent = state[key] + unit; };
+  const bump = d => {
+    state[key] = Math.min(max, Math.max(min, Math.round((state[key] + d) * 10) / 10));
+    render(); haptic(); saveDraft();
+  };
+  minus.onclick = () => bump(-step);
+  plus.onclick = () => bump(step);
+
+  box.append(minus, val, plus);
+  render();
+});
+
+document.querySelectorAll("[data-toggle]").forEach(row => {
+  const key = row.dataset.toggle;
+  const sw = row.querySelector(".switch");
+  state[key] = 0;
+  const flip = () => {
+    state[key] = state[key] ? 0 : 1;
+    sw.setAttribute("aria-pressed", String(Boolean(state[key])));
+    haptic(); saveDraft();
+  };
+  row.onclick = flip;
+});
+
+document.querySelectorAll("[data-text]").forEach(input => {
+  const key = input.dataset.text;
+  input.oninput = () => { state[key] = input.value; saveDraft(); };
+});
+
+// ─── Черновик ───────────────────────────────────────────────────────────────
+
+function saveDraft() {
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ day: today(), state }));
+    document.getElementById("draftNote").textContent = "черновик сохранён";
+  } catch (e) {}
+}
+
+function restoreDraft() {
+  try {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (saved.day !== today()) { localStorage.removeItem(DRAFT_KEY); return; }
+
+    Object.assign(state, saved.state);
+
+    document.querySelectorAll("[data-scale]").forEach(box => {
+      const v = state[box.dataset.scale];
+      box.querySelectorAll("button").forEach(b =>
+        b.setAttribute("aria-pressed", String(Number(b.textContent) === v)));
+    });
+    document.querySelectorAll("[data-single]").forEach(box => {
+      const v = state[box.dataset.single];
+      box.querySelectorAll("button").forEach(b =>
+        b.setAttribute("aria-pressed", String(b.textContent === v)));
+    });
+    document.querySelectorAll("[data-multi]").forEach(box => {
+      const list = state[box.dataset.multi] || [];
+      box.querySelectorAll("button").forEach(b =>
+        b.setAttribute("aria-pressed", String(list.includes(b.textContent))));
+    });
+    document.querySelectorAll("[data-stepper]").forEach(box => {
+      const v = state[box.dataset.stepper];
+      if (v !== undefined) box.querySelector(".val").textContent = v + (box.dataset.unit || "");
+    });
+    document.querySelectorAll("[data-toggle]").forEach(row => {
+      row.querySelector(".switch")
+         .setAttribute("aria-pressed", String(Boolean(state[row.dataset.toggle])));
+    });
+    document.querySelectorAll("[data-text]").forEach(i => {
+      if (state[i.dataset.text]) i.value = state[i.dataset.text];
+    });
+
+    document.getElementById("draftNote").textContent = "восстановила незаконченный черновик";
+  } catch (e) {}
+}
+
+// ─── Отправка ───────────────────────────────────────────────────────────────
+
+function submit() {
+  const payload = Object.assign({ day: today() }, state);
+  localStorage.removeItem(DRAFT_KEY);
+  if (tg && tg.sendData) {
+    tg.sendData(JSON.stringify(payload));   // Telegram сам доставит боту и закроет окно
+  } else {
+    alert("Открой форму из бота — отсюда отправить нельзя.\n\n"
+          + JSON.stringify(payload, null, 1));
+  }
+}
+
+document.getElementById("save").onclick = submit;
+
+// ─── Запуск ─────────────────────────────────────────────────────────────────
+
+document.getElementById("today").textContent =
+  new Date().toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" });
+
+restoreDraft();
+
+if (tg) {
+  tg.ready();
+  tg.expand();
+  // Внутри Telegram сохраняем нативной кнопкой — она всегда на виду.
+  tg.MainButton.setText("Сохранить день");
+  tg.MainButton.onClick(submit);
+  tg.MainButton.show();
+  document.getElementById("save").hidden = true;
+}
+</script>
+</body>
+</html>
