@@ -11,8 +11,6 @@
   --lavender-soft: #EDE9FE;
   --rose: #BE185D;
   --rose-soft: #FCE7F3;
-  --green: #059669;
-  --amber: #B45309;
 
   --bg: var(--tg-theme-bg-color, #FAF7FF);
   --surface: var(--tg-theme-secondary-bg-color, #FFFFFF);
@@ -53,17 +51,7 @@ body {
   overflow-x: hidden;
 }
 
-h1 {
-  font-size: 20px;
-  margin: 4px 0 2px;
-  font-weight: 650;
-}
-
-.date {
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 16px;
-}
+h1 { font-size: 20px; margin: 4px 0 12px; font-weight: 650; }
 
 section {
   background: var(--surface);
@@ -73,16 +61,12 @@ section {
   margin-bottom: 12px;
   box-shadow: var(--shadow);
 }
-
 section.cycle { border-color: var(--rose-soft); }
+section.day-pick { border-color: var(--border); }
 
 .sec-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 650;
-  font-size: 15px;
-  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 650; font-size: 15px; margin-bottom: 12px;
 }
 .sec-title svg { width: 18px; height: 18px; flex: none; stroke: var(--accent); }
 section.cycle .sec-title svg { stroke: var(--rose); }
@@ -90,129 +74,126 @@ section.cycle .sec-title svg { stroke: var(--rose); }
 .field { margin-bottom: 14px; }
 .field:last-child { margin-bottom: 0; }
 
-label.lbl {
-  display: block;
-  font-size: 14px;
-  color: var(--muted);
-  margin-bottom: 7px;
-}
+label.lbl { display: block; font-size: 14px; color: var(--muted); margin-bottom: 7px; }
+.hint { font-size: 13px; color: var(--muted); margin-top: 6px; }
 
-/* Шкалы 1–5 */
+/* Шкалы */
 .scale { display: flex; gap: 8px; }
 .scale button {
-  flex: 1;
-  min-height: 46px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text);
-  border-radius: var(--radius-sm);
-  font-size: 16px;
-  font-weight: 550;
-  cursor: pointer;
+  flex: 1; min-height: 46px;
+  border: 1px solid var(--border); background: transparent; color: var(--text);
+  border-radius: var(--radius-sm); font-size: 16px; font-weight: 550; cursor: pointer;
   transition: background var(--speed), border-color var(--speed), transform var(--speed);
 }
 .scale button:hover { border-color: var(--accent); }
 .scale button:active { transform: scale(.96); }
 .scale button[aria-pressed="true"] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
+  background: var(--accent); border-color: var(--accent); color: var(--on-accent);
 }
 section.cycle .scale button[aria-pressed="true"] { background: var(--rose); border-color: var(--rose); }
 
 .scale-hint {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 5px;
+  display: flex; justify-content: space-between;
+  font-size: 12px; color: var(--muted); margin-top: 5px;
 }
 
 /* Чипы */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips button {
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text);
-  border-radius: 22px;
-  font-size: 15px;
-  cursor: pointer;
+  min-height: 44px; padding: 8px 14px;
+  border: 1px solid var(--border); background: transparent; color: var(--text);
+  border-radius: 22px; font-size: 15px; cursor: pointer;
   transition: background var(--speed), border-color var(--speed), transform var(--speed);
 }
 .chips button:active { transform: scale(.96); }
 .chips button[aria-pressed="true"] {
-  background: var(--lavender-soft);
-  border-color: var(--accent);
-  color: var(--text);
-  font-weight: 550;
+  background: var(--lavender-soft); border-color: var(--accent); font-weight: 550;
 }
 section.cycle .chips button[aria-pressed="true"] {
-  background: var(--rose-soft);
-  border-color: var(--rose);
+  background: var(--rose-soft); border-color: var(--rose);
 }
 
-/* Числовой степпер */
+/* Степпер */
 .stepper { display: flex; align-items: center; gap: 12px; }
 .stepper button {
   width: 46px; height: 46px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text);
-  border-radius: var(--radius-sm);
-  font-size: 22px;
-  line-height: 1;
-  cursor: pointer;
+  border: 1px solid var(--border); background: transparent; color: var(--text);
+  border-radius: var(--radius-sm); font-size: 22px; line-height: 1; cursor: pointer;
   transition: border-color var(--speed), transform var(--speed);
 }
 .stepper button:active { transform: scale(.94); }
 .stepper .val { font-size: 18px; font-weight: 600; min-width: 68px; text-align: center; }
 
-input[type="text"], textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 16px;
+input[type="text"], input[type="date"], textarea {
+  width: 100%; padding: 12px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--bg); color: var(--text);
+  font-family: inherit; font-size: 16px;
   transition: border-color var(--speed);
 }
+input[type="date"] { min-height: 48px; }
 textarea { resize: vertical; min-height: 74px; }
 input:focus, textarea:focus, button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-color: var(--accent);
+  outline: 2px solid var(--accent); outline-offset: 2px; border-color: var(--accent);
 }
 
-/* Переключатель первого дня цикла */
+/* Список практик с описаниями */
+.plist { display: flex; flex-direction: column; gap: 8px; }
+.prow {
+  display: flex; align-items: flex-start; gap: 10px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 10px 10px 10px 12px;
+  transition: background var(--speed), border-color var(--speed);
+}
+.prow[data-on="1"] { background: var(--lavender-soft); border-color: var(--accent); }
+
+.ptap {
+  flex: 1; display: flex; align-items: flex-start; gap: 10px;
+  background: transparent; border: none; padding: 0; margin: 0;
+  color: var(--text); font: inherit; text-align: left; cursor: pointer;
+  min-height: 44px;
+}
+.pbox {
+  flex: none; width: 22px; height: 22px; margin-top: 2px;
+  border: 1.5px solid var(--muted); border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--speed), border-color var(--speed);
+}
+.prow[data-on="1"] .pbox { background: var(--accent); border-color: var(--accent); }
+.pbox svg { width: 14px; height: 14px; stroke: var(--on-accent); opacity: 0; }
+.prow[data-on="1"] .pbox svg { opacity: 1; }
+
+.ptitle { font-size: 15px; font-weight: 550; display: block; }
+.pzone { font-size: 12px; color: var(--muted); display: block; margin-top: 1px; }
+.pdesc {
+  font-size: 13px; color: var(--muted); display: block; margin-top: 4px;
+  overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+}
+.prow[data-open="1"] .pdesc { -webkit-line-clamp: unset; }
+
+.pmore {
+  flex: none; width: 40px; min-height: 44px;
+  background: transparent; border: none; cursor: pointer;
+  color: var(--muted); display: flex; align-items: center; justify-content: center;
+}
+.pmore svg { width: 18px; height: 18px; stroke: currentColor; transition: transform var(--speed); }
+.prow[data-open="1"] .pmore svg { transform: rotate(180deg); }
+
+/* Переключатель */
 .toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 48px;
-  cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; min-height: 48px; cursor: pointer;
 }
 .toggle span { font-size: 15px; }
 .switch {
-  flex: none;
-  width: 52px; height: 30px;
-  border-radius: 15px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  position: relative;
-  cursor: pointer;
+  flex: none; width: 52px; height: 30px; border-radius: 15px;
+  border: 1px solid var(--border); background: var(--bg);
+  position: relative; cursor: pointer;
   transition: background var(--speed), border-color var(--speed);
 }
 .switch::after {
-  content: "";
-  position: absolute;
-  top: 3px; left: 3px;
-  width: 22px; height: 22px;
-  border-radius: 50%;
+  content: ""; position: absolute; top: 3px; left: 3px;
+  width: 22px; height: 22px; border-radius: 50%;
   background: var(--muted);
   transition: transform var(--speed), background var(--speed);
 }
@@ -220,27 +201,17 @@ input:focus, textarea:focus, button:focus-visible {
 .switch[aria-pressed="true"]::after { transform: translateX(22px); background: #fff; }
 
 .save {
-  width: 100%;
-  min-height: 52px;
-  border: none;
-  border-radius: var(--radius);
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 17px;
-  font-weight: 600;
-  cursor: pointer;
-  margin-top: 4px;
-  transition: opacity var(--speed), transform var(--speed);
+  width: 100%; min-height: 52px; border: none; border-radius: var(--radius);
+  background: var(--accent); color: var(--on-accent);
+  font-size: 17px; font-weight: 600; cursor: pointer; margin-top: 4px;
+  transition: transform var(--speed);
 }
 .save:active { transform: scale(.99); }
 .save[hidden] { display: none; }
 
 .draft-note {
-  font-size: 13px;
-  color: var(--muted);
-  text-align: center;
-  margin-top: 10px;
-  min-height: 18px;
+  font-size: 13px; color: var(--muted); text-align: center;
+  margin-top: 10px; min-height: 18px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -251,7 +222,19 @@ input:focus, textarea:focus, button:focus-visible {
 <body>
 
 <h1>Как ты сегодня</h1>
-<div class="date" id="today"></div>
+
+<!-- За какой день запись -->
+<section class="day-pick">
+  <div class="sec-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+    За какой день
+  </div>
+  <div class="field">
+    <div class="chips" data-daypick></div>
+    <input type="date" id="dayInput" style="margin-top:8px">
+    <div class="hint" id="dayHint"></div>
+  </div>
+</section>
 
 <!-- Энергия и сон -->
 <section>
@@ -283,7 +266,7 @@ input:focus, textarea:focus, button:focus-visible {
   </div>
 </section>
 
-<!-- Психологическое состояние -->
+<!-- Состояние -->
 <section>
   <div class="sec-title">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0-9-9c0 1.6.4 3 1.2 4.3L3 21l4.7-1.2A8.9 8.9 0 0 0 12 21z"/><path d="M9 10h.01M15 10h.01M9 14.5s1 1 3 1 3-1 3-1"/></svg>
@@ -357,6 +340,11 @@ input:focus, textarea:focus, button:focus-visible {
   </div>
 
   <div class="field">
+    <label class="lbl">Что ела за день</label>
+    <textarea data-text="food_text" placeholder="своими словами: завтрак, обед, ужин, перекусы"></textarea>
+  </div>
+
+  <div class="field">
     <label class="lbl">Приёмов пищи</label>
     <div class="stepper" data-stepper="meals_count" data-step="1" data-min="0" data-max="10" data-default="3" data-unit=""></div>
   </div>
@@ -367,12 +355,22 @@ input:focus, textarea:focus, button:focus-visible {
   </div>
 
   <div class="field">
-    <label class="lbl">Аппетит</label>
-    <div class="chips" data-single="appetite" data-options="нет,обычный,повышенный,тянет на сладкое"></div>
+    <label class="lbl">Чашек чая</label>
+    <div class="stepper" data-stepper="tea_cups" data-step="1" data-min="0" data-max="15" data-default="0" data-unit=""></div>
   </div>
 
   <div class="field">
-    <label class="lbl">Что сегодня было в тарелке из подозрительного</label>
+    <label class="lbl">Чашек кофе</label>
+    <div class="stepper" data-stepper="coffee_cups" data-step="1" data-min="0" data-max="15" data-default="0" data-unit=""></div>
+  </div>
+
+  <div class="field">
+    <label class="lbl">Аппетит — можно отметить несколько</label>
+    <div class="chips" data-multi="appetite" data-options="нет аппетита,обычный,повышенный,тянет на сладкое,тянет на солёное,ела на автомате,переела"></div>
+  </div>
+
+  <div class="field">
+    <label class="lbl">Что из этого сегодня было</label>
     <div class="chips" data-multi="food_triggers" data-options="кофе,молочное,глютен,бобовые,капуста,сырые овощи,сладкое,жирное,алкоголь,газировка,острое,фастфуд,поздний ужин"></div>
   </div>
 
@@ -389,13 +387,15 @@ input:focus, textarea:focus, button:focus-visible {
     Цикл
   </div>
 
-  <div class="field toggle" data-toggle="period_start">
-    <span>Сегодня первый день месячных</span>
-    <button class="switch" type="button" aria-pressed="false" aria-label="Первый день месячных"></button>
+  <div class="field">
+    <label class="lbl">Когда начались последние месячные</label>
+    <div class="chips" data-periodpick></div>
+    <input type="date" id="periodInput" style="margin-top:8px">
+    <div class="hint">Можно указать задним числом. От этой даты считается фаза цикла.</div>
   </div>
 
   <div class="field">
-    <label class="lbl">Выделения</label>
+    <label class="lbl">Выделения сегодня</label>
     <div class="chips" data-single="flow" data-options="нет,мажет,слабо,умеренно,обильно"></div>
   </div>
 
@@ -432,13 +432,13 @@ input:focus, textarea:focus, button:focus-visible {
   </div>
 
   <div class="field">
-    <label class="lbl">Активность</label>
-    <div class="chips" data-single="activity" data-options="ничего,прогулка,танец,растяжка,силовая,йога,плавание"></div>
+    <label class="lbl">Активность — можно отметить несколько</label>
+    <div class="chips" data-multi="activity" data-options="ничего,прогулка,танец,растяжка,силовая,йога,плавание,велосипед,уборка,долгая ходьба"></div>
   </div>
 
   <div class="field">
     <label class="lbl">Практики, которые делала</label>
-    <div class="chips" data-multi="practices_done" data-from-bank="1"></div>
+    <div class="plist" data-multi="practices_done" data-from-bank="1"></div>
   </div>
 </section>
 
@@ -455,37 +455,111 @@ input:focus, textarea:focus, button:focus-visible {
 <div class="draft-note" id="draftNote"></div>
 
 <script>
-// Практики из твоего банка подставляет build_webapp.py
-const BANK_PRACTICES = /*PRACTICES*/["Архив запретных жестов", "Аутентичное движение + свидетельствование", "Внутренний камертон", "Восьмёрки тазом", "Высоко — средне — низко", "Движение-метафора", "Дыхание волна (стопы-макушка)", "Животные", "Контейнер для энергии", "Лицо-маска", "Объятия бабочки", "Одна часть — всё тело", "Рисуем в пространстве", "Рычание с вибрацией", "Слово становится жестом", "Танец капли", "Тающее мороженое", "Трясучка (Shaking)", "Тяжесть как опора", "Тяжёлый танец"]/*END*/;
+// Практики из банка подставляет build_webapp.py: [{t: название, d: описание, z: зона}]
+const BANK_PRACTICES = /*PRACTICES*/[{"t": "Архив запретных жестов", "z": "всё тело", "d": "Вспомнить обычно подавляемый жест (оскал, сжатые кулаки, желание топнуть/рыкнуть) и сделать его «для себя». После каждого раунда — пауза на возврат: глубокие вдохи, стряхнуть руки."}, {"t": "Аутентичное движение + свидетельствование", "z": "всё тело", "d": "В парах: один двигается из внутреннего импульса с закрытыми глазами, второй присутствует без вмешательства, не интерпретирует, не хвалит, не фиксирует — просто возвращает внимание. Затем меняются местами."}, {"t": "Внутренний камертон", "z": "грудная клетка, горло", "d": "Сидя/стоя, рот закрыт, зубы не сжаты, язык расслаблен. Вдох носом, на выдохе закрытое «М-м-м-м» (гудим, не поём), ладони на грудную клетку — чувствовать вибрацию рёбер. Варианты: «В-в-в», «З-з-з»."}, {"t": "Восьмёрки тазом", "z": "таз, крестец", "d": "Горизонтальные небольшие «восьмёрки» тазом стоя или лёжа, образ «разматываем узлы в крестце»."}, {"t": "Высоко — средне — низко", "z": "всё тело", "d": "Три уровня (на полупальцах руки вверх / обычная стойка / полуприсед руки внизу), плавно перетекать между ними, задерживаться на любом, добавлять вращение или тряску."}, {"t": "Движение-метафора", "z": "всё тело", "d": "Ряд образов: перо (лёгкость), камень (тяжесть), река (текучесть), огонь (импульсивность). Не «станцевать», а позволить телу найти форму качества."}, {"t": "Дыхание волна (стопы-макушка)", "z": "всё тело", "d": "Вдох — воздух идёт от стоп к макушке, выдох — обратно вниз, «смывает» напряжение."}, {"t": "Животные", "z": "всё тело", "d": "Выбрать животное и проживать его пластику, звуки, ритм 15–20 минут; акцент не на «изобразить», а на ощутить эмоцию, которая живёт в этом теле."}, {"t": "Контейнер для энергии", "z": "живот, плечи", "d": "После выпущенного импульса — движение, которое «собирает» энергию обратно: обнять себя, руки на живот, медленный круг плечами. Переводит аффект в ресурс, не оставляет в разрядке."}, {"t": "Лицо-маска", "z": "лицо, челюсть", "d": "30 секунд: корчить рожицы, высунуть язык, показать зубы — снимает социальный контроль с лица и челюсти перед более глубокой работой с агрессией."}, {"t": "Объятия бабочки", "z": "плечи, грудь", "d": "Не вставая, скрестить руки на груди (правая ладонь на левом плече и наоборот), мягко поочерёдно постукивать по плечам слева-справа, ритмично, как маятник. Билатеральная стимуляция (как в EMDR), успокаивает миндалевидное тело."}, {"t": "Одна часть — всё тело", "z": "по выбору", "d": "Выбрать часть тела, которая сейчас хочет быть главной, 1–2 минуты двигается только она, затем остальному телу разрешается мягко откликаться, не копируя."}, {"t": "Рисуем в пространстве", "z": "руки, плечи", "d": "Кисть рисует в воздухе круг/восьмёрку/спираль, движение постепенно ведёт вся рука от плеча. «Не рисуй правильно — рисуй так, как будто никто не видит»."}, {"t": "Рычание с вибрацией", "z": "челюсть", "d": "Низкое «ррр» с намеренно дрожащей челюстью — выпускает напряжение челюстного сегмента через звук и вибрацию."}, {"t": "Слово становится жестом", "z": "всё тело", "d": "Выбрать слово-эмоцию, 30–60 сек тишины на «вслушивание», начать с микродвижения (палец, кисть, бровь) и дать ему постепенно вырасти в полное движение."}, {"t": "Танец капли", "z": "грудь, горло, живот", "d": "Представить, что в теле есть «капля грусти» (грудь? горло? живот?), позволить телу двигаться из этого места — медленно, плавно, с паузами; если хочется свернуться — свернуться."}, {"t": "Тающее мороженое", "z": "всё тело", "d": "Представить солнце над головой, почувствовать тепло и медленно «таять» вниз, пока не окажешься на полу — не падать, а позволять гравитации делать работу. Снимает мышечный панцирь, переключает из «надо» в «чувствую»."}, {"t": "Трясучка (Shaking)", "z": "стопы, всё тело", "d": "Стоя, колени мягкие. Сначала трясти кистями (3 мин, «как стряхиваете воду с пальцев»), подключить плечи, голову. Затем полная тряска всем телом 10 минут: вибрация идёт от стоп вверх — в живот, грудь, плечи, голову. Замедление 2 мин."}, {"t": "Тяжесть как опора", "z": "ноги, плечи", "d": "Почувствовать вес тела, разрешить коленям смягчиться, плечам опуститься, медленно переносить вес с ноги на ногу как маятник. Тяжесть — не «плохое», а реальное телесное ощущение."}, {"t": "Тяжёлый танец", "z": "ноги, всё тело", "d": "Музыка: глубокий бас, медленный трип-хоп. Закрыть глаза, почувствовать вес — «как будто врастаете в пол, как гора». Двигаться тяжело, медленно, с усилием («как в густой воде»), занимать пространство широкими шагами."}]/*END*/;
 
 const tg = window.Telegram ? window.Telegram.WebApp : null;
 const state = {};
 const DRAFT_KEY = "diary-draft";
 
-function today() {
-  const d = new Date();
+const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const CHEVRON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+
+function iso(d) {
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 }
+function today() { return iso(new Date()); }
+function shiftDays(n) { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); }
 
-function haptic(kind) {
-  if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+function human(isoStr) {
+  if (!isoStr) return "";
+  const [y, m, dd] = isoStr.split("-").map(Number);
+  return new Date(y, m - 1, dd)
+    .toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" });
 }
 
-// ─── Построение контролов ───────────────────────────────────────────────────
+function haptic() { if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); }
+
+// ─── Выбор даты записи ──────────────────────────────────────────────────────
+
+const dayInput = document.getElementById("dayInput");
+const dayHint  = document.getElementById("dayHint");
+dayInput.max = today();
+state.day = today();
+
+function renderDay() {
+  dayInput.value = state.day;
+  let label = human(state.day);
+  if (state.day === today()) label += " — сегодня";
+  else if (state.day === shiftDays(-1)) label += " — вчера";
+  dayHint.textContent = label;
+  document.querySelectorAll("[data-daypick] button").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.value === state.day)));
+}
+
+const dayBox = document.querySelector("[data-daypick]");
+[["Сегодня", today()], ["Вчера", shiftDays(-1)], ["Позавчера", shiftDays(-2)]].forEach(([name, value]) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = name;
+  b.dataset.value = value;
+  b.setAttribute("aria-pressed", "false");
+  b.onclick = () => { state.day = value; renderDay(); haptic(); saveDraft(); };
+  dayBox.appendChild(b);
+});
+
+dayInput.onchange = () => {
+  if (!dayInput.value) return;
+  if (dayInput.value > today()) { dayInput.value = today(); }
+  state.day = dayInput.value;
+  renderDay(); saveDraft();
+};
+
+// ─── Дата начала месячных ───────────────────────────────────────────────────
+
+const periodInput = document.getElementById("periodInput");
+periodInput.max = today();
+
+function renderPeriod() {
+  periodInput.value = state.period_date || "";
+  document.querySelectorAll("[data-periodpick] button").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.value === state.period_date)));
+}
+
+const periodBox = document.querySelector("[data-periodpick]");
+[["Сегодня", 0], ["Вчера", -1], ["3 дня назад", -3], ["Неделю назад", -7]].forEach(([name, off]) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = name;
+  b.dataset.value = shiftDays(off);
+  b.setAttribute("aria-pressed", "false");
+  b.onclick = () => {
+    state.period_date = (state.period_date === b.dataset.value) ? null : b.dataset.value;
+    renderPeriod(); haptic(); saveDraft();
+  };
+  periodBox.appendChild(b);
+});
+
+periodInput.onchange = () => {
+  state.period_date = periodInput.value || null;
+  renderPeriod(); saveDraft();
+};
+
+// ─── Шкалы, чипы, степперы ──────────────────────────────────────────────────
 
 document.querySelectorAll("[data-scale]").forEach(box => {
   const key = box.dataset.scale;
-  const min = Number(box.dataset.min);
-  for (let v = min; v <= 5; v++) {
+  for (let v = Number(box.dataset.min); v <= 5; v++) {
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = v;
+    b.dataset.value = String(v);
     b.setAttribute("aria-pressed", "false");
     b.onclick = () => {
       const active = state[key] === v;
-      state[key] = active ? null : v;      // повторный тап снимает выбор
+      state[key] = active ? null : v;
       box.querySelectorAll("button").forEach(x =>
-        x.setAttribute("aria-pressed", String(!active && Number(x.textContent) === v)));
+        x.setAttribute("aria-pressed", String(!active && Number(x.dataset.value) === v)));
       haptic(); saveDraft();
     };
     box.appendChild(b);
@@ -498,37 +572,28 @@ document.querySelectorAll("[data-single]").forEach(box => {
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = opt;
+    b.dataset.value = opt;
     b.setAttribute("aria-pressed", "false");
     b.onclick = () => {
       const active = state[key] === opt;
       state[key] = active ? null : opt;
       box.querySelectorAll("button").forEach(x =>
-        x.setAttribute("aria-pressed", String(!active && x.textContent === opt)));
+        x.setAttribute("aria-pressed", String(!active && x.dataset.value === opt)));
       haptic(); saveDraft();
     };
     box.appendChild(b);
   });
 });
 
-document.querySelectorAll("[data-multi]").forEach(box => {
+// Чипы с множественным выбором
+document.querySelectorAll(".chips[data-multi]").forEach(box => {
   const key = box.dataset.multi;
   state[key] = [];
-  const options = box.dataset.fromBank
-    ? BANK_PRACTICES
-    : box.dataset.options.split(",");
-
-  if (!options.length) {
-    const hint = document.createElement("div");
-    hint.className = "scale-hint";
-    hint.textContent = "Банк практик пока не подставлен — запусти build_webapp.py";
-    box.appendChild(hint);
-    return;
-  }
-
-  options.forEach(opt => {
+  box.dataset.options.split(",").forEach(opt => {
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = opt;
+    b.dataset.value = opt;
     b.setAttribute("aria-pressed", "false");
     b.onclick = () => {
       const list = state[key];
@@ -538,6 +603,64 @@ document.querySelectorAll("[data-multi]").forEach(box => {
       haptic(); saveDraft();
     };
     box.appendChild(b);
+  });
+});
+
+// Практики: название + описание, чтобы не гадать по одному имени
+document.querySelectorAll(".plist[data-multi]").forEach(box => {
+  const key = box.dataset.multi;
+  state[key] = [];
+
+  if (!BANK_PRACTICES.length) {
+    const hint = document.createElement("div");
+    hint.className = "hint";
+    hint.textContent = "Список практик пока не подставлен — запусти ОБНОВИТЬ ПРАКТИКИ";
+    box.appendChild(hint);
+    return;
+  }
+
+  BANK_PRACTICES.forEach(p => {
+    const row = document.createElement("div");
+    row.className = "prow";
+    row.dataset.value = p.t;
+    row.dataset.on = "0";
+
+    const tap = document.createElement("button");
+    tap.type = "button";
+    tap.className = "ptap";
+    tap.setAttribute("aria-pressed", "false");
+    tap.innerHTML =
+      `<span class="pbox">${CHECK_SVG}</span>` +
+      `<span><span class="ptitle"></span><span class="pzone"></span><span class="pdesc"></span></span>`;
+    tap.querySelector(".ptitle").textContent = p.t;
+    tap.querySelector(".pzone").textContent = p.z || "";
+    tap.querySelector(".pdesc").textContent = p.d || "";
+
+    tap.onclick = () => {
+      const list = state[key];
+      const i = list.indexOf(p.t);
+      if (i === -1) list.push(p.t); else list.splice(i, 1);
+      row.dataset.on = i === -1 ? "1" : "0";
+      tap.setAttribute("aria-pressed", String(i === -1));
+      haptic(); saveDraft();
+    };
+
+    row.appendChild(tap);
+
+    if (p.d && p.d.length > 90) {
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "pmore";
+      more.innerHTML = CHEVRON_SVG;
+      more.setAttribute("aria-label", "Показать описание целиком");
+      more.onclick = e => {
+        e.stopPropagation();
+        row.dataset.open = row.dataset.open === "1" ? "0" : "1";
+      };
+      row.appendChild(more);
+    }
+
+    box.appendChild(row);
   });
 });
 
@@ -571,24 +694,22 @@ document.querySelectorAll("[data-toggle]").forEach(row => {
   const key = row.dataset.toggle;
   const sw = row.querySelector(".switch");
   state[key] = 0;
-  const flip = () => {
+  row.onclick = () => {
     state[key] = state[key] ? 0 : 1;
     sw.setAttribute("aria-pressed", String(Boolean(state[key])));
     haptic(); saveDraft();
   };
-  row.onclick = flip;
 });
 
 document.querySelectorAll("[data-text]").forEach(input => {
-  const key = input.dataset.text;
-  input.oninput = () => { state[key] = input.value; saveDraft(); };
+  input.oninput = () => { state[input.dataset.text] = input.value; saveDraft(); };
 });
 
 // ─── Черновик ───────────────────────────────────────────────────────────────
 
 function saveDraft() {
   try {
-    localStorage.setItem(DRAFT_KEY, JSON.stringify({ day: today(), state }));
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ saved: today(), state }));
     document.getElementById("draftNote").textContent = "черновик сохранён";
   } catch (e) {}
 }
@@ -597,29 +718,38 @@ function restoreDraft() {
   try {
     const raw = localStorage.getItem(DRAFT_KEY);
     if (!raw) return;
-    const saved = JSON.parse(raw);
-    if (saved.day !== today()) { localStorage.removeItem(DRAFT_KEY); return; }
+    const draft = JSON.parse(raw);
+    // Черновик живёт сутки: назавтра он уже про другой день.
+    if (draft.saved !== today()) { localStorage.removeItem(DRAFT_KEY); return; }
 
-    Object.assign(state, saved.state);
+    Object.assign(state, draft.state);
 
     document.querySelectorAll("[data-scale]").forEach(box => {
       const v = state[box.dataset.scale];
       box.querySelectorAll("button").forEach(b =>
-        b.setAttribute("aria-pressed", String(Number(b.textContent) === v)));
+        b.setAttribute("aria-pressed", String(Number(b.dataset.value) === v)));
     });
     document.querySelectorAll("[data-single]").forEach(box => {
       const v = state[box.dataset.single];
       box.querySelectorAll("button").forEach(b =>
-        b.setAttribute("aria-pressed", String(b.textContent === v)));
+        b.setAttribute("aria-pressed", String(b.dataset.value === v)));
     });
-    document.querySelectorAll("[data-multi]").forEach(box => {
+    document.querySelectorAll(".chips[data-multi]").forEach(box => {
       const list = state[box.dataset.multi] || [];
       box.querySelectorAll("button").forEach(b =>
-        b.setAttribute("aria-pressed", String(list.includes(b.textContent))));
+        b.setAttribute("aria-pressed", String(list.includes(b.dataset.value))));
+    });
+    document.querySelectorAll(".plist[data-multi]").forEach(box => {
+      const list = state[box.dataset.multi] || [];
+      box.querySelectorAll(".prow").forEach(row => {
+        const on = list.includes(row.dataset.value);
+        row.dataset.on = on ? "1" : "0";
+        row.querySelector(".ptap").setAttribute("aria-pressed", String(on));
+      });
     });
     document.querySelectorAll("[data-stepper]").forEach(box => {
       const v = state[box.dataset.stepper];
-      if (v !== undefined) box.querySelector(".val").textContent = v + (box.dataset.unit || "");
+      if (v !== undefined && v !== null) box.querySelector(".val").textContent = v + (box.dataset.unit || "");
     });
     document.querySelectorAll("[data-toggle]").forEach(row => {
       row.querySelector(".switch")
@@ -629,6 +759,7 @@ function restoreDraft() {
       if (state[i.dataset.text]) i.value = state[i.dataset.text];
     });
 
+    renderDay(); renderPeriod();
     document.getElementById("draftNote").textContent = "восстановила незаконченный черновик";
   } catch (e) {}
 }
@@ -636,10 +767,11 @@ function restoreDraft() {
 // ─── Отправка ───────────────────────────────────────────────────────────────
 
 function submit() {
-  const payload = Object.assign({ day: today() }, state);
+  const payload = Object.assign({}, state);
+  payload.day = state.day || today();
   localStorage.removeItem(DRAFT_KEY);
   if (tg && tg.sendData) {
-    tg.sendData(JSON.stringify(payload));   // Telegram сам доставит боту и закроет окно
+    tg.sendData(JSON.stringify(payload));
   } else {
     alert("Открой форму из бота — отсюда отправить нельзя.\n\n"
           + JSON.stringify(payload, null, 1));
@@ -650,15 +782,13 @@ document.getElementById("save").onclick = submit;
 
 // ─── Запуск ─────────────────────────────────────────────────────────────────
 
-document.getElementById("today").textContent =
-  new Date().toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" });
-
+renderDay();
+renderPeriod();
 restoreDraft();
 
 if (tg) {
   tg.ready();
   tg.expand();
-  // Внутри Telegram сохраняем нативной кнопкой — она всегда на виду.
   tg.MainButton.setText("Сохранить день");
   tg.MainButton.onClick(submit);
   tg.MainButton.show();
